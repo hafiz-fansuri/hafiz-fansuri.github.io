@@ -5,14 +5,15 @@ const $ = id => document.getElementById(id);
 const last = actual.length - 1, maxKnots = 11; // the chart runs from 0 to 11 knots
 const points = values => values.map((v, i) => `${(i / last * 1200).toFixed(1)} ${(340 - v / maxKnots * 340).toFixed(1)}`);
 $('actual').setAttribute('d', 'M' + points(actual).join('L'));
+$('water').setAttribute('d', 'M' + points(actual).join('L') + 'L1200 340L0 340Z');
 $('gap').setAttribute('d', 'M' + [...points(actual), ...points(predicted).reverse()].join('L') + 'Z');
 
 function show() {
   const i = +$('scrub').value, minutes = 12 * 60 + 18 + i;
   const time = `${Math.floor(minutes / 60)}:${String(minutes % 60).padStart(2, '0')}`;
   const gap = Math.abs(actual[i] - predicted[i]).toFixed(2);
-  $('cursor').style.left = $('dot').style.left = `${i / last * 100}%`;
-  $('dot').style.top = `${100 - actual[i] / maxKnots * 100}%`;
+  document.querySelector('.trial').style.setProperty('--at', `${i / last * 100}%`);
+  document.querySelector('.trial').style.setProperty('--depth', `${100 - actual[i] / maxKnots * 100}%`);
   $('r-time').textContent = time;
   $('r-actual').textContent = actual[i].toFixed(2);
   $('r-pred').textContent = predicted[i].toFixed(2);
@@ -25,3 +26,46 @@ $('scrub').addEventListener('pointermove', e => {
   show();
 });
 show();
+
+// Project tabs. Without this script the same links simply jump to each project.
+const tabs = [...document.querySelectorAll('.tabs a')], ids = tabs.map(t => t.hash.slice(1));
+const panels = ids.map($);
+document.querySelector('.tabs nav').setAttribute('role', 'tablist');
+tabs.forEach((tab, i) => {
+  tab.setAttribute('role', 'tab');
+  panels[i].id = `panel-${ids[i]}`; // so a shared link like #rubber opens the tab instead of scrolling past the picture
+  tab.setAttribute('aria-controls', panels[i].id);
+  tab.id = `tab-${ids[i]}`;
+  panels[i].setAttribute('role', 'tabpanel');
+  panels[i].setAttribute('aria-labelledby', tab.id);
+  tab.addEventListener('click', e => { e.preventDefault(); openTab(i); });
+  tab.addEventListener('keydown', e => {
+    const to = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1, ' ': i }[e.key];
+    if (to === undefined) return;
+    e.preventDefault();
+    const next = (to + tabs.length) % tabs.length;
+    openTab(next);
+    tabs[next].focus({ preventScroll: true });
+  });
+});
+function openTab(i, remember = true) {
+  tabs.forEach((tab, n) => {
+    tab.setAttribute('aria-selected', n === i);
+    tab.tabIndex = n === i ? 0 : -1;
+    panels[n].hidden = n !== i;
+  });
+  document.querySelectorAll('[data-for]').forEach(el => { el.hidden = el.dataset.for !== ids[i]; });
+  document.querySelectorAll('.project[hidden] video').forEach(v => v.pause());
+  if (remember) {
+    history.replaceState(null, '', `#${ids[i]}`);
+    scrollTo({ top: 0 }); // back up to the new picture
+  }
+}
+const fromLink = () => ids.indexOf(location.hash.slice(1));
+openTab(Math.max(fromLink(), 0), false);
+addEventListener('hashchange', () => { if (fromLink() >= 0) openTab(fromLink()); });
+
+document.querySelector('.pause').addEventListener('click', e => {
+  const paused = document.querySelector('.line').classList.toggle('paused');
+  e.target.textContent = paused ? 'Play belt' : 'Pause belt';
+});

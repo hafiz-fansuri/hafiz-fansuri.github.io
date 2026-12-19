@@ -1,17 +1,17 @@
-/* Deep water: a navy to teal gradient, pale text, and orange only for the gap between prediction and reality. */
+/* Night sea: navy and cream in a print style, and orange only for the gap between prediction and reality. */
 @font-face{font-family:"Host Grotesk";font-weight:300 800;font-display:swap;src:url("fonts/host-grotesk-latin.woff2") format("woff2")}
-:root{--paper:#07121c;--ink:#edf4f7;--muted:#a9bcc7;--line:#ffffff24;--error:#ff6a1f;--error-text:#ffa473;--edge:clamp(1.25rem,3.9vw,3.5rem);--gap:clamp(5.5rem,11vw,10rem)}
+:root{--paper:#050f20;--ink:#f6ecd6;--muted:#b3bdcb;--line:#f6ecd626;--error:#ff6a1f;--error-text:#ffa473;--horizon:max(30rem,52svh);--art:max(100vw,60rem);--water:clamp(15.5rem,30svh,23rem);--edge:clamp(1.25rem,3.9vw,3.5rem);--gap:clamp(5.5rem,11vw,10rem)}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;color-scheme:dark;background:#07121c}
-body{margin:0;background:radial-gradient(75rem 46rem at 78% 8rem,#1c6a7c73,#1c6a7c00),linear-gradient(#07121c,#0c2c3c 18%,#0a2233 45%,#0d3440 72%,#07121c);color:var(--ink);font:400 1.125rem/1.55 "Host Grotesk",system-ui,sans-serif}
+html{scroll-behavior:smooth;color-scheme:dark;background:var(--paper)}
+body{margin:0;position:relative;isolation:isolate;background:linear-gradient(#050f20 70rem,#0a1f3c 45%,#0c2746 72%,#050f20);color:var(--ink);font:400 1.125rem/1.55 "Host Grotesk",system-ui,sans-serif}
 ::selection{background:var(--ink);color:var(--paper)}
 .wrap{width:100%;max-width:100rem;margin-inline:auto;padding-inline:var(--edge)}
 h1,h2,h3{font-weight:500;letter-spacing:-.035em;text-wrap:balance;margin:0}
-h1{font-size:clamp(2.6rem,6.1vw,5.75rem);line-height:1;max-width:11.5em}
+h1{font-size:clamp(2.6rem,5.4vw,5.25rem);line-height:1;max-width:11.5em}
 h2{font-size:clamp(2.2rem,4.2vw,4rem);line-height:1.04}
 h3{font-size:1.5rem;line-height:1.2;letter-spacing:-.02em}
 p{margin:0 0 1rem;max-width:62ch;text-wrap:pretty}
-img,video{display:block;width:100%;height:auto;border-radius:10px;background:#0a1c28;outline:1px solid var(--line);outline-offset:-1px}
+img,video{display:block;width:100%;height:auto;border-radius:10px;background:#0a1c38;outline:1px solid var(--line);outline-offset:-1px}
 figure{margin:0}
 figcaption,.note,.tools{color:var(--muted);font-size:1rem}
 figcaption{margin-top:.75rem}
@@ -26,28 +26,102 @@ a:hover{text-decoration-thickness:3px}
 .top a:hover{text-decoration:underline}
 .top nav{display:flex;gap:1.75rem}
 
-.open{display:grid;gap:1.5rem;padding-top:clamp(2rem,4vw,3.25rem)}
-.open p{color:var(--muted);margin:0;max-width:34ch}
-.trial{position:relative;height:clamp(220px,40svh,460px);margin-top:clamp(2rem,4.5vw,4rem)}
-#chart{display:block;width:100%;height:100%}
+.open{display:grid;gap:1.25rem;align-content:start;padding-top:clamp(1.5rem,3.4vw,3rem)}
+.open p{margin:0;max-width:30ch;font-size:1.2rem}
+/* Sky and sea are drawn at one width, so the moon and its reflection always line up at the horizon. */
+.scene{position:absolute;inset:0 0 auto;pointer-events:none;height:calc(var(--horizon) + var(--water));overflow:hidden}
+.sky,.sea{position:absolute;inset-inline:0;background-size:var(--art) auto;background-repeat:no-repeat}
+.sky{top:0;height:var(--horizon);background-image:url("media/sky.webp");background-position:right bottom}
+.sea{top:var(--horizon);bottom:0;background-image:url("media/sea.webp");background-position:right top}
+.top{height:4.75rem}
+.trial{position:absolute;inset:var(--horizon) 0 auto;height:var(--water);--at:66.667%;--depth:10.5%}
+#vessel{position:absolute;bottom:calc(100% - .35rem);width:clamp(9.5rem,21vw,22rem);left:clamp(6rem,var(--at),100% - 6rem);transform:translateX(-50%);background:none;outline:0;border-radius:0}
+.swell{position:absolute;inset:2.5rem 0 0}
+#chart{display:block;width:100%;height:100%;overflow:visible}
 #chart path{vector-effect:non-scaling-stroke;stroke-linejoin:round}
+#water{fill:var(--paper)}
 #gap{fill:var(--error)}
 #actual{fill:none;stroke:var(--ink);stroke-width:2.5}
-#cursor,#dot{position:absolute;pointer-events:none}
-#cursor{inset-block:0;width:1px;background:var(--ink)}
-#dot{width:13px;height:13px;margin:-6.5px 0 0 -6px;border-radius:50%;background:var(--ink)}
-/* The real slider lies invisibly over the chart; its thumb is 1px wide so it lines up with the marker. */
-#scrub{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y;appearance:none}
+#cursor,#dot{position:absolute;left:var(--at);pointer-events:none}
+/* The vessel's light on the water, falling to the reading below it. */
+#cursor{top:-2.2rem;height:calc(var(--depth) + 2.2rem);width:24px;margin-left:-12px;background:url("media/glow.webp") top/24px auto no-repeat}
+#dot{top:var(--depth);width:15px;height:15px;margin:-7.5px 0 0 -7.5px;border-radius:50%;background:var(--ink);border:3px solid var(--paper)}
+/* The real slider lies invisibly over the water; its thumb is 1px wide so it lines up with the marker. */
+#scrub{position:absolute;inset:-5rem 0 0;width:100%;height:calc(100% + 5rem);margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y;appearance:none}
 #scrub::-webkit-slider-thumb{appearance:none;width:1px;height:100%}
 #scrub::-moz-range-thumb{width:1px;height:100%;border:0}
-#scrub:focus-visible~#cursor{background:var(--error-text);box-shadow:0 0 0 1px var(--error-text)}
-#scrub:focus-visible~#dot{outline:3px solid var(--error-text);outline-offset:4px}
+.trial:has(#scrub:focus-visible) #dot{outline:3px solid var(--error-text);outline-offset:3px}
+.times{position:absolute;inset:auto 0 0;height:2.6rem;border-top:1px solid var(--line);color:var(--muted);font-size:.9375rem;font-variant-numeric:tabular-nums}
+.times span{position:absolute;top:.55rem;transform:translateX(-50%)}
 .readout{display:flex;flex-wrap:wrap;gap:.5rem clamp(1.1rem,3.6vw,3.25rem);margin-top:1.75rem}
 .readout b{font-size:clamp(1.9rem,2.8vw,2.6rem);font-weight:500;line-height:1.1;letter-spacing:-.03em;font-variant-numeric:tabular-nums;margin-right:.25rem}
 .k-gap{color:var(--error-text)}
 .note{margin:1rem 0 0}
 
-.project{padding-top:var(--gap)}
+[hidden]{display:none!important}
+/* The stage: one picture per project, all the same height, so switching tabs never moves the page. */
+.stage{position:relative;margin-top:-4.75rem;height:calc(var(--horizon) + var(--water) + 2.6rem);overflow:hidden;background:radial-gradient(60vw 34rem at 82% 30%,#24507c5c,#24507c00),linear-gradient(#050f20,#0b2040)}
+.top,.open{position:relative;z-index:1}
+.open{padding-top:calc(4.75rem + clamp(1.5rem,3.4vw,3rem));pointer-events:none}
+.view{position:absolute;inset:0}
+.sea-view{background:var(--paper)}
+
+/* Rubber line. Every moving piece shares one 18 second trip, so the camera and pusher always meet the right part. */
+.line{--trip:18s;--w:clamp(3.4rem,8vw,8.5rem);position:absolute;inset:calc(var(--horizon) + 4.5rem) 0 0}
+.line i{position:absolute;background:center/100% 100% no-repeat}
+.belt{inset:0;opacity:.82;background:url("media/belt.webp") var(--shift,-8vw) 0/clamp(15rem,30vw,34rem) auto repeat-x!important}
+.gantry{left:60vw;bottom:100%;width:clamp(8.5rem,17.5vw,20rem);aspect-ratio:420/380;transform:translateX(-50%);background-image:url("media/gantry.webp")!important}
+.pusher{left:80vw;bottom:100%;width:clamp(5rem,9.5vw,10rem);aspect-ratio:180/220;transform:translateX(-50%);background-image:url("media/pusher.webp")!important}
+.ram{left:80vw;bottom:100%;width:clamp(2.8rem,5.2vw,5.5rem);aspect-ratio:100/64;translate:-50% 0;background-image:url("media/ram.webp")!important;animation:push calc(var(--trip)/2) calc(var(--trip)*-.4167) infinite}
+.bin{left:80vw;top:clamp(5rem,8.6vw,9.4rem);width:clamp(5.5rem,11vw,12rem);aspect-ratio:260/136;transform:translateX(-50%);background-image:url("media/bin.webp")!important}
+.part{left:0;bottom:calc(100% - 2px);width:var(--w);aspect-ratio:3;background-image:url("media/part.webp")!important;animation:ride var(--trip) calc(var(--trip)*var(--n)/-6) linear infinite}
+.part.bad{animation-name:reject}
+.part.bad::after{content:"";position:absolute;inset:0;background:url("media/crack.webp") center/100% 100%;animation:found var(--trip) calc(var(--trip)*var(--n)/-6) linear infinite}
+@keyframes ride{from{transform:translateX(calc(-10vw - 50%))}to{transform:translateX(calc(110vw - 50%))}}
+@keyframes reject{from{transform:translateX(calc(-10vw - 50%));opacity:1}75%{transform:translateX(calc(80vw - 50%));animation-timing-function:cubic-bezier(.5,0,.9,.5)}79%{transform:translate(calc(80vw - 50%),clamp(6.5rem,11.6vw,12.6rem)) scale(1.06) rotate(5deg);opacity:1}79.1%,to{transform:translate(calc(80vw - 50%),clamp(6.5rem,11.6vw,12.6rem));opacity:0}}
+@keyframes found{from,57.5%{opacity:0}59%,to{opacity:1}}
+@keyframes push{from{transform:scale(1.15)}10%,94%{transform:scale(.72)}to{transform:scale(1.15)}}
+.paused *,.paused *::after{animation-play-state:paused!important}
+.pause{position:absolute;left:calc(var(--edge) + 7vw);bottom:1.25rem;min-height:2.75rem;padding:.4rem 1.1rem;border:1px solid var(--muted);border-radius:8px;background:var(--paper);color:var(--ink);font:500 1rem "Host Grotesk",system-ui,sans-serif;cursor:pointer}
+.pause:hover{background:var(--ink);color:var(--paper)}
+
+/* Fraudline: the map is 220 by 122 degrees, so places sit at their real longitude and latitude. */
+.map{position:absolute;inset:auto 0 0;aspect-ratio:220/122}
+.map::before{content:"";position:absolute;inset:0;background:url("media/map.webp") center/100% 100%;mask:linear-gradient(#0000 14%,#000 52%)}
+.map svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.map path{fill:none;stroke:var(--error);stroke-width:3;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.place{position:absolute;font-weight:500;white-space:nowrap}
+.place i{position:absolute;width:16px;height:16px;border-radius:50%;background:var(--ink);border:3px solid var(--paper);translate:-50% -50%}
+.from{left:86.23%;top:56.56%;padding:1rem 0 0}.from i{left:0;top:0}
+.to{left:18.82%;top:78.28%;padding:1rem 0 0;color:var(--error-text)}.to i{left:0;top:0;background:var(--error)}
+.from{transform:translateX(0);text-indent:-2.2em}.to{text-indent:-1em}
+
+/* Proofline: 188 pages on four shelves, with the cited ones lit. */
+.shelves{position:absolute;right:0;bottom:0;width:max(100vw,62rem);aspect-ratio:2350/690;background:url("media/archive.webp") center/100% 100%}
+.shelves i{position:absolute;width:1.872%;height:18.406%;background:repeating-linear-gradient(90deg,#ffb04a 0 78%,#e8953a 78% 100%) 0 0/34% 100%;border:2px solid #ffd08f;transform:translateY(-16%);transform-origin:bottom}
+
+/* AI arcade: one cabinet per model, showing the app's own ASCII companions. */
+.arcade-view{--c:clamp(7rem,23vw,max(14.5rem,16vw))}
+.arcade-view::after{content:"";position:absolute;inset:auto 0 0;height:1.75rem;background:var(--paper);border-top:1px solid var(--line)}
+.cabinet{position:absolute;z-index:1;bottom:1.1rem;left:60vw;width:var(--c);aspect-ratio:300/560;translate:-50% 0;background:url("media/cabinet.webp") center/100% 100%;font-size:calc(var(--c)*.079)}
+.cabinet.bot{left:84vw}
+.cabinet.off{left:37vw;opacity:.16}
+.cabinet.off:last-child{left:107vw}
+.cabinet b{position:absolute;inset:4% 11% 86.8%;display:grid;place-items:center;color:var(--paper);font-size:1.35em;font-weight:700;letter-spacing:-.02em}
+.cabinet pre{position:absolute;inset:21.8% 17% auto;margin:0;text-align:center;font:700 1.22em/1.15 Consolas,ui-monospace,Menlo,monospace;color:#ffd08f}
+.cabinet.bot pre{color:#9cc4ff}
+.cabinet pre:not(:first-of-type){visibility:hidden}
+/* the reply being written, one block per token */
+.cabinet i{position:absolute;left:23%;top:42.8%;width:54%;height:2.2%;background:repeating-linear-gradient(90deg,var(--ink) 0 8.2%,#0000 8.2% 10.2%)}
+.tabs{position:sticky;top:0;z-index:2;background:var(--paper);border-block:1px solid var(--line)}
+.tabs nav{display:flex;gap:clamp(1rem,3.6vw,3.25rem)}
+.tabs a{padding-block:.95rem;font-weight:500;color:var(--muted);text-decoration:none;white-space:nowrap;box-shadow:inset 0 0 0 var(--ink);transition:color .2s,box-shadow .2s}
+.tabs a:hover{color:var(--ink)}
+.tabs a[aria-selected=true]{color:var(--ink);box-shadow:inset 0 -3px 0 var(--ink)}
+#projects{scroll-margin-top:0}
+.project{padding-top:clamp(3rem,5vw,4.5rem);scroll-margin-top:4rem}
+[aria-labelledby=tab-scans],#scans{padding-top:0}
+:is([aria-labelledby=tab-scans],#scans) .head{margin-top:clamp(3.5rem,6vw,5.5rem)}
 .head{display:grid;gap:1rem;margin-bottom:clamp(1.5rem,2.5vw,2.25rem)}
 .head p{margin:0;font-size:clamp(1.15rem,1.5vw,1.35rem);line-height:1.4;max-width:34em}
 .story,.facts{display:grid;gap:1.5rem}
@@ -69,20 +143,51 @@ footer p{margin:0;font-size:clamp(1.6rem,3vw,2.75rem);line-height:1.15;letter-sp
   .readout b{display:block}
 }
 @media (max-width:30rem){
+  :root{--horizon:max(31.5rem,62svh);--art:48rem;--water:clamp(12.5rem,25svh,23rem)}
   .top{font-size:1rem}
   .top a{white-space:nowrap;padding-block:.65rem}
   .top nav{gap:1.1rem}
   .readout{grid-template-columns:auto 1fr}
+  .tabs nav{justify-content:space-between;gap:.5rem}
+  .tabs a{font-size:.9375rem}
+  .arcade-view{--c:40vw}
+  .cabinet{left:28vw}
+  .cabinet.bot{left:72vw}
+  .cabinet.off{display:none}
+  .place{font-size:1rem}
+  .from{text-indent:-3.4em}
+  .map{width:122vw;left:-14vw;bottom:1.5rem}
+  .line{--shift:5rem}
+  .pause{left:var(--edge)}
+  .open{padding-top:5.5rem}
 }
-@media (min-width:40rem){.more ul{grid-template-columns:1fr 1fr}}
+@media (min-width:48rem){.more ul{grid-template-columns:repeat(3,1fr)}}
 @media (min-width:60rem){
-  .open{grid-template-columns:1fr 18.5rem;align-items:end;gap:3rem}
   .head,.facts{grid-template-columns:1fr minmax(0,29rem);gap:3rem;align-items:end}
   .facts{align-items:start}
   .story{grid-template-columns:1.7fr 1fr;gap:3rem;align-items:center}
 }
 @media (prefers-reduced-motion:no-preference){
-  .trial{animation:draw 1.8s cubic-bezier(.16,1,.3,1) both}
-  @keyframes draw{from{clip-path:inset(-10px 100% -10px 0)}to{clip-path:inset(-10px 0 -10px 0)}}
+  .view:not([hidden]){animation:arrive .5s ease-out}
+  @keyframes arrive{from{opacity:0}}
+  .map svg{animation:travel 1.9s .5s cubic-bezier(.5,0,.2,1) both}
+  @keyframes travel{from{clip-path:inset(0 13.7% 0 86.3%)}to{clip-path:inset(0 13.7% 0 18%)}}
+  .to{animation:arrive .4s 2.2s ease-out backwards}
+  .shelves i{animation:cite .7s calc(.7s + var(--n)*.32s) cubic-bezier(.16,1,.3,1) backwards}
+  @keyframes cite{from{transform:none;opacity:0}}
+  .cabinet i{animation:write 3.2s .6s steps(10) backwards}
+  .cabinet.bot i{animation-duration:2.4s;animation-delay:1.4s}
+  @keyframes write{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+  /* the app's working frames alternate while a reply is written, then the companion rests */
+  .cabinet pre:first-of-type{animation:work .44s .6s steps(1) 7}
+  .cabinet pre:nth-of-type(2){animation:work3 .44s .6s steps(1) 7}
+  @keyframes work{from{visibility:visible}50%,to{visibility:hidden}}
+  @keyframes work3{from{visibility:hidden}50%,to{visibility:visible}}
+  .swell{animation:draw 1.8s cubic-bezier(.16,1,.3,1) both}
+  @keyframes draw{from{clip-path:inset(-3rem 100% -10px 0)}to{clip-path:inset(-3rem 0 -10px 0)}}
 }
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .line *,.line *::after{animation-play-state:paused!important}
+  .pause{display:none}
+}

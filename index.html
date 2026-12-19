@@ -10,8 +10,9 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://hafiz-fansuri.github.io/">
 <meta property="og:image" content="https://hafiz-fansuri.github.io/media/scans-rig.webp">
-<meta name="theme-color" content="#07121c">
+<meta name="theme-color" content="#050f20">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230f1a20'/><path d='M4 21c5 0 5-11 11-11s6 8 13 5' fill='none' stroke='%23ff5a0a' stroke-width='3.5' stroke-linecap='round'/></svg>">
+<link rel="preload" href="media/sky.webp" as="image">
 <link rel="preload" href="fonts/host-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
@@ -27,29 +28,64 @@
 </header>
 
 <main id="main">
-  <section class="hero">
+  <section class="stage">
     <div class="wrap open">
       <h1>I predict what machines will do, then measure it.</h1>
-      <p>Two hours at sea: the speed of a supply vessel, with my model’s error shaded in orange.</p>
+      <p data-for="scans">Two hours at sea: the speed of a supply vessel, with my model’s error in orange.</p>
+      <p data-for="rubber" hidden>A camera checks every rubber part. The ones with defects, in orange, get pushed off the belt.</p>
+      <p data-for="fraudline" hidden>One card, two payments, an hour apart. Nobody travels that fast, so the second is flagged.</p>
+      <p data-for="proofline" hidden>188 passages of security guidance. The ones behind the answer light up.</p>
+      <p data-for="arcade" hidden>Two AI models that run on your own computer, each with its own companion.</p>
     </div>
-    <div class="trial">
-      <svg id="chart" viewBox="0 0 1200 340" preserveAspectRatio="none" aria-hidden="true"><path id="gap"/><path id="actual"/></svg>
-      <input id="scrub" type="range" min="0" max="120" value="80" aria-label="Time during the sea trial">
-      <i id="cursor"></i><i id="dot"></i>
+    <div class="view sea-view" data-for="scans">
+      <div class="scene" aria-hidden="true"><div class="sky"></div><div class="sea"></div></div>
+      <div class="trial">
+        <img id="vessel" src="media/vessel.webp" width="1200" height="384" alt="">
+        <div class="swell">
+          <svg id="chart" viewBox="0 0 1200 340" preserveAspectRatio="none" aria-hidden="true"><path id="water"/><path id="gap"/><path id="actual"/></svg>
+          <i id="cursor"></i><i id="dot"></i>
+        </div>
+        <input id="scrub" type="range" min="0" max="120" value="80" aria-label="Time during the sea trial">
+      </div>
+      <div class="times" aria-hidden="true"><span style="left:10%">12:30</span><span style="left:35%">13:00</span><span style="left:60%">13:30</span><span style="left:85%">14:00</span></div>
     </div>
-    <div class="wrap">
+    <div class="view belt-view" data-for="rubber" hidden>
+      <div class="line" aria-hidden="true"><i class="pusher"></i><i class="ram"></i><i class="gantry"></i><i class="belt"></i><i class="part" style="--n:0"></i><i class="part bad" style="--n:1"></i><i class="part" style="--n:2"></i><i class="part" style="--n:3"></i><i class="part bad" style="--n:4"></i><i class="part" style="--n:5"></i><i class="bin"></i></div>
+      <button class="pause" type="button">Pause belt</button>
+    </div>
+    <div class="view map-view" data-for="fraudline" hidden aria-hidden="true">
+      <div class="map"><svg viewBox="0 0 220 122" preserveAspectRatio="none"><path d="M189.7 69Q112 24 41.4 95.5"/></svg>
+        <span class="place from"><i></i>Malaysia</span><span class="place to"><i></i>Brazil, one hour later</span></div>
+    </div>
+    <div class="view shelf-view" data-for="proofline" hidden aria-hidden="true">
+      <div class="shelves"><i style="--n:0;left:83.106%;bottom:76.812%"></i><i style="--n:1;left:25.660%;bottom:51.884%"></i><i style="--n:2;left:91.617%;bottom:51.884%"></i><i style="--n:3;left:74.596%;bottom:26.957%"></i><i style="--n:4;left:87.362%;bottom:2.029%"></i></div>
+    </div>
+    <div class="view arcade-view" data-for="arcade" hidden aria-hidden="true">
+      <div class="cabinet off"></div><div class="cabinet cat"><b>Chat</b><pre>  /\_/\  
+ ( o.o ) 
+  > ^ &lt;  </pre><pre>  /\_/\  
+ ( O.O ) 
+  > ~ &lt;  </pre><i></i></div><div class="cabinet bot"><b>Coding</b><pre>   _|_   
+  [o_o]  
+  /|_|\  </pre><pre>   _|*   
+  [O_O]  
+  \|_|/  </pre><i></i></div><div class="cabinet off"></div>
+    </div>
+  </section>
+
+  <div id="projects">
+    <div class="tabs"><nav class="wrap" aria-label="Projects">
+      <a href="#scans">SCANS</a><a href="#rubber">Rubber</a><a href="#fraudline">Fraudline</a><a href="#proofline">Proofline</a><a href="#arcade">AI arcade</a>
+    </nav></div>
+
+    <section class="wrap project" id="scans" aria-labelledby="h-scans">
       <div class="readout">
         <span><b id="r-time">13:38</b> at sea</span>
         <span><b id="r-actual">9.85</b> knots, actual</span>
         <span><b id="r-pred">9.66</b> knots, predicted</span>
         <span class="k-gap"><b id="r-gap">0.19</b> knots apart</span>
       </div>
-      <p class="note">Recorded on 10 August 2026. Move along the line to compare any minute.</p>
-    </div>
-  </section>
-
-  <div id="projects">
-    <section class="wrap project" aria-labelledby="h-scans">
+      <p class="note">Recorded on 10 August 2026. Move across the water to sail through any minute.</p>
       <div class="head">
         <h2 id="h-scans">SCANS</h2>
         <p>A sensor box and dashboard that predict how fast a vessel will travel in the current wind and waves.</p>
@@ -67,7 +103,7 @@
       <figure><img src="media/scans-dashboard.webp" width="1600" height="606" loading="lazy" alt="Dashboard showing predicted speed, actual speed, wind speed and wave height, with a live chart."><figcaption>Live speed, wind and wave readings</figcaption></figure>
     </section>
 
-    <section class="wrap project" aria-labelledby="h-rubber">
+    <section class="wrap project" id="rubber" aria-labelledby="h-rubber">
       <div class="head">
         <h2 id="h-rubber">Rubber inspection line</h2>
         <p>An AI inspector that finds surface defects in rubber and rejects the bad parts.</p>
@@ -85,7 +121,7 @@
       </div>
     </section>
 
-    <section class="wrap project" aria-labelledby="h-fraud">
+    <section class="wrap project" id="fraudline" aria-labelledby="h-fraud">
       <div class="head">
         <h2 id="h-fraud">Fraudline</h2>
         <p>A review desk that flags suspicious payments and explains what to check next.</p>
@@ -103,7 +139,7 @@
       </div>
     </section>
 
-    <section class="wrap project" aria-labelledby="h-proof">
+    <section class="wrap project" id="proofline" aria-labelledby="h-proof">
       <div class="head">
         <h2 id="h-proof">Proofline</h2>
         <p>Ask a question about AI security and see the exact passages behind the answer.</p>
@@ -121,6 +157,23 @@
       </div>
     </section>
 
+    <section class="wrap project" id="arcade" aria-labelledby="h-arcade">
+      <div class="head">
+        <h2 id="h-arcade">Local Models Arcade</h2>
+        <p>A Windows app for chatting with AI models that run on your own computer.</p>
+      </div>
+      <div class="story">
+        <figure><img src="media/arcade-chat.webp" width="1168" height="864" loading="lazy" alt="Chat window with tabs for two models, an ASCII cat companion, a short conversation and an Attach File button."><figcaption>The chat window, with the cat companion waiting for a message</figcaption></figure>
+        <div>
+          <p>One model handles chat and notes, the other handles code. It reads attached documents and images, and saves new files straight to Obsidian or VS Code. Before it edits a file you already have, it shows the changes and waits for your OK.</p>
+          <p class="tools">Python, Tkinter, Ollama, Qwen, SQLite</p>
+          <p class="links"><a href="https://github.com/hafiz-fansuri/local-models-arcade">Local Models Arcade code</a></p>
+        </div>
+      </div>
+      <figure><img src="media/local-models.webp" width="1348" height="866" loading="lazy" alt="Monitor window showing response time, token use and recent requests."><figcaption>A separate monitor tracks response time, token use and failed requests</figcaption></figure>
+    </section>
+  </div>
+
     <section class="wrap more" aria-labelledby="h-more">
       <h2 id="h-more">More projects</h2>
       <ul>
@@ -130,15 +183,11 @@
         <li><img src="media/washing-machine.webp" width="1000" height="1000" loading="lazy" alt="Prototype in a cardboard box: two Arduinos, breadboards, a small screen, servo motors and a cup as the drum.">
           <h3>Smart washing machine</h3>
           <p>A working prototype with two Arduinos, card access, a locking lid and water level sensing. Built with a team of five.</p></li>
-        <li><img src="media/local-models.webp" width="1000" height="654" loading="lazy" alt="Monitor window showing response time, token use and recent requests.">
-          <h3><a href="https://github.com/hafiz-fansuri/local-models-arcade">Local Models Arcade</a></h3>
-          <p>A Windows app for chatting with AI models that run on your own computer, with a monitor for speed and usage.</p></li>
         <li><img src="media/barista-buddy.webp" width="900" height="603" loading="lazy" alt="Barista Buddy poster artwork with a coffee machine.">
           <h3><a href="https://github.com/hafiz-fansuri/AI-Voice-Assistant-NLP-PROJECT-">Barista Buddy</a></h3>
           <p>A voice assistant that listens to coffee questions and answers out loud. A group project.</p></li>
       </ul>
     </section>
-  </div>
 </main>
 
 <footer class="wrap">
