@@ -3,9 +3,10 @@
 A plain HTML, CSS and JavaScript site. There is nothing to install or build.
 
 - `index.html`: all the text and links
-- `style.css`: colours and layout (colours are on the first lines)
+- `style.css`: colours and layout (colours are near the top)
 - `script.js`: the sea trial chart
 - `media/`: photos and videos
+- `fonts/`: the Host Grotesk typeface (SIL Open Font License)
 
 To preview it, open `index.html` in a browser. GitHub Pages publishes whatever is on the `main` branch.
 

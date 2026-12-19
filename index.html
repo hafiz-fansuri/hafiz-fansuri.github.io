@@ -10,17 +10,16 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://hafiz-fansuri.github.io/">
 <meta property="og:image" content="https://hafiz-fansuri.github.io/media/scans-rig.webp">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230c2233'/><path d='M4 21c5 0 5-11 11-11s6 8 13 5' fill='none' stroke='%23ff7ab8' stroke-width='3.5' stroke-linecap='round'/></svg>">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..700&display=swap">
+<meta name="theme-color" content="#07121c">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230f1a20'/><path d='M4 21c5 0 5-11 11-11s6 8 13 5' fill='none' stroke='%23ff5a0a' stroke-width='3.5' stroke-linecap='round'/></svg>">
+<link rel="preload" href="fonts/host-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <a class="skip" href="#projects">Skip to projects</a>
 
 <header class="top wrap">
-  <a class="name" href="#main">Portfolio</a>
+  <a href="#main">Mechatronics, IoT and AI</a>
   <nav aria-label="Main">
     <a href="#projects">Projects</a>
     <a href="https://github.com/hafiz-fansuri">GitHub</a>
@@ -29,85 +28,96 @@
 
 <main id="main">
   <section class="hero">
-    <div class="wrap">
-      <h1>I build sensors that read the world and models that predict it.</h1>
-      <p class="lead">I'm a mechatronics engineer working in IoT and AI. Below is two hours at sea: the real speed of a supply vessel, and the speed my model predicted.</p>
+    <div class="wrap open">
+      <h1>I predict what machines will do, then measure it.</h1>
+      <p>Two hours at sea: the speed of a supply vessel, with my model’s error shaded in orange.</p>
     </div>
-    <figure class="trial wrap">
-      <svg id="chart" viewBox="0 0 1200 340" preserveAspectRatio="none" role="img" aria-label="Line chart of actual and predicted vessel speed from 12:18 to 14:18. The two lines stay close, between 0 and about 10 knots.">
-        <path id="actual"/><path id="predicted"/><line id="cursor" y1="0" y2="340"/>
-      </svg>
-      <div>
-        <label class="sr" for="scrub">Time during the sea trial</label>
-        <input id="scrub" type="range" min="0" max="120" value="80">
-        <div class="readout">
-          <span><b id="r-time">13:38</b> local time</span>
-          <span class="k-actual"><b id="r-actual">9.85</b> knots, actual</span>
-          <span class="k-pred"><b id="r-pred">9.66</b> knots, predicted</span>
-        </div>
-        <figcaption>Recorded on 10 August 2026. Drag the slider to compare any minute.</figcaption>
+    <div class="trial">
+      <svg id="chart" viewBox="0 0 1200 340" preserveAspectRatio="none" aria-hidden="true"><path id="gap"/><path id="actual"/></svg>
+      <input id="scrub" type="range" min="0" max="120" value="80" aria-label="Time during the sea trial">
+      <i id="cursor"></i><i id="dot"></i>
+    </div>
+    <div class="wrap">
+      <div class="readout">
+        <span><b id="r-time">13:38</b> at sea</span>
+        <span><b id="r-actual">9.85</b> knots, actual</span>
+        <span><b id="r-pred">9.66</b> knots, predicted</span>
+        <span class="k-gap"><b id="r-gap">0.19</b> knots apart</span>
       </div>
-    </figure>
+      <p class="note">Recorded on 10 August 2026. Move along the line to compare any minute.</p>
+    </div>
   </section>
 
   <div id="projects">
-    <section class="wrap scans" aria-labelledby="h-scans">
-      <div class="intro">
+    <section class="wrap project" aria-labelledby="h-scans">
+      <div class="head">
         <h2 id="h-scans">SCANS</h2>
+        <p>A sensor box and dashboard that predict how fast a vessel will travel in the current wind and waves.</p>
+      </div>
+      <figure><img src="media/scans-vessel.webp" width="1826" height="673" loading="lazy" alt="Dashboard view with a 3D vessel that tilts to match the motion sensor."><figcaption>The 3D vessel on the dashboard follows the motion sensor</figcaption></figure>
+      <div class="story">
+        <figure><img src="media/scans-rig.webp" width="1102" height="714" loading="lazy" alt="Two photos of the road test: a weather station strapped to a car window pole, and the ESP32 box, power supply and laptop dashboard on the back seat."><figcaption>The road test rig, before it went to sea</figcaption></figure>
         <div>
-          <p class="sum">A sensor box and dashboard that predict how fast a vessel will travel in the current wind and waves.</p>
           <p>An ESP32 reads a weather station and a motion sensor, then streams the data to a live dashboard. The prediction combines a physics model with machine learning. It was my final year project at IIUM.</p>
           <p>I tested it on the road first. The first model failed badly there, so I retrained it twice before taking it to sea. On the sea trial its typical error was 0.71 knots, against 1.00 knot for simply assuming the speed stays the same.</p>
           <p class="tools">ESP32, MQTT, Python, PINN, XGBoost, Node.js</p>
           <p class="links"><a href="https://github.com/hafiz-fansuri/SCANS">SCANS code</a></p>
         </div>
       </div>
-      <div class="gallery">
-        <figure><img src="media/scans-rig.webp" width="1102" height="714" alt="Two photos of the road test: a weather station strapped to a car window pole, and the ESP32 box, power supply and laptop dashboard on the back seat."><figcaption>The road test rig, before it went to sea</figcaption></figure>
-        <figure><img src="media/scans-vessel.webp" width="1200" height="544" loading="lazy" alt="Dashboard view with a 3D vessel that tilts to match the motion sensor."><figcaption>The 3D vessel follows the motion sensor</figcaption></figure>
-        <figure><img src="media/scans-dashboard.webp" width="1600" height="606" loading="lazy" alt="Dashboard showing predicted speed, actual speed, wind speed and wave height, with a live chart."><figcaption>Live speed, wind and wave readings</figcaption></figure>
-      </div>
+      <figure><img src="media/scans-dashboard.webp" width="1600" height="606" loading="lazy" alt="Dashboard showing predicted speed, actual speed, wind speed and wave height, with a live chart."><figcaption>Live speed, wind and wave readings</figcaption></figure>
     </section>
 
-    <section class="wrap feature" aria-labelledby="h-rubber">
+    <section class="wrap project" aria-labelledby="h-rubber">
+      <div class="head">
+        <h2 id="h-rubber">Rubber inspection line</h2>
+        <p>An AI inspector that finds surface defects in rubber and rejects the bad parts.</p>
+      </div>
       <figure>
         <video controls muted loop playsinline preload="none" width="1280" height="800" poster="media/rubber-poster.webp" src="media/rubber-inspection.mp4" aria-label="Silent demo: rubber parts move along a simulated conveyor, the AI marks each one pass or reject, and an arm pushes rejected parts into a bin."></video>
         <figcaption>21 second demo, no sound. Rubber photos: <a href="https://www.kaggle.com/datasets/arashlagzian/irudd-industrial-rubber-defect-detection-dataset">IRuDD dataset</a>, CC BY 4.0</figcaption>
       </figure>
-      <div>
-        <h2 id="h-rubber">Rubber inspection line</h2>
-        <p class="sum">An AI inspector that finds surface defects in rubber and rejects the bad parts.</p>
+      <div class="facts">
         <p>The photos come from real production lines. The conveyor, sensor and pusher arm are simulated. On 4,818 images it had never seen, it caught 92.3% of defects and wrongly rejected 16.6% of good parts. A slider lets you trade one against the other.</p>
-        <p class="tools">Python, PyTorch, ResNet18, JavaScript</p>
-        <p class="links"><a href="https://github.com/hafiz-fansuri/rubber-inspection-line">Rubber inspection code</a></p>
+        <div>
+          <p class="tools">Python, PyTorch, ResNet18, JavaScript</p>
+          <p class="links"><a href="https://github.com/hafiz-fansuri/rubber-inspection-line">Rubber inspection code</a></p>
+        </div>
       </div>
     </section>
 
-    <section class="wrap feature flip" aria-labelledby="h-fraud">
+    <section class="wrap project" aria-labelledby="h-fraud">
+      <div class="head">
+        <h2 id="h-fraud">Fraudline</h2>
+        <p>A review desk that flags suspicious payments and explains what to check next.</p>
+      </div>
       <figure>
         <video controls muted loop playsinline preload="none" width="1280" height="800" poster="media/fraudline-poster.webp" src="media/fraudline.mp4" aria-label="Silent demo: a payment made in Brazil one hour after one in Malaysia is checked, flagged for impossible travel speed, and shown with review steps."></video>
         <figcaption>14 second demo, no sound</figcaption>
       </figure>
-      <div>
-        <h2 id="h-fraud">Fraudline</h2>
-        <p class="sum">A review desk that flags suspicious payments and explains what to check next.</p>
+      <div class="facts">
         <p>Each payment gets a risk score, the reasons behind it and cited review steps. The model was trained on the public IEEE-CIS fraud data and scored 0.875 ROC-AUC on 88,081 later transactions. The app itself uses made-up payments.</p>
-        <p class="tools">Python, FastAPI, Supabase, GitHub Actions</p>
-        <p class="links"><a href="https://fraudline.vercel.app/">Open Fraudline</a> <a href="https://github.com/hafiz-fansuri/fraudline">Fraudline code</a></p>
+        <div>
+          <p class="tools">Python, FastAPI, Supabase, GitHub Actions</p>
+          <p class="links"><a href="https://fraudline.vercel.app/">Open Fraudline</a> <a href="https://github.com/hafiz-fansuri/fraudline">Fraudline code</a></p>
+        </div>
       </div>
     </section>
 
-    <section class="wrap feature" aria-labelledby="h-proof">
+    <section class="wrap project" aria-labelledby="h-proof">
+      <div class="head">
+        <h2 id="h-proof">Proofline</h2>
+        <p>Ask a question about AI security and see the exact passages behind the answer.</p>
+      </div>
       <figure>
         <video controls muted loop playsinline preload="none" width="1280" height="800" poster="media/proofline.webp" src="media/proofline.mp4" aria-label="Silent demo: someone asks if a document can trick an AI into following harmful instructions, and Proofline answers with numbered sources."></video>
         <figcaption>20 second demo, no sound. The wait for the answer is shortened.</figcaption>
       </figure>
-      <div>
-        <h2 id="h-proof">Proofline</h2>
-        <p class="sum">Ask a question about AI security and see the exact passages behind the answer.</p>
+      <div class="facts">
         <p>It searches 188 passages of OWASP guidance by keyword and by meaning, then writes an answer that links to its sources.</p>
-        <p class="tools">TypeScript, Supabase, pgvector, OpenRouter</p>
-        <p class="links"><a href="https://hafiz-fansuri.github.io/proofline/">Open Proofline</a> <a href="https://github.com/hafiz-fansuri/proofline">Proofline code</a></p>
+        <div>
+          <p class="tools">TypeScript, Supabase, pgvector, OpenRouter</p>
+          <p class="links"><a href="https://hafiz-fansuri.github.io/proofline/">Open Proofline</a> <a href="https://github.com/hafiz-fansuri/proofline">Proofline code</a></p>
+        </div>
       </div>
     </section>
 
