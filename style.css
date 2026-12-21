@@ -125,6 +125,7 @@ a:hover{text-decoration-thickness:3px}
 .head{display:grid;gap:1rem;margin-bottom:clamp(1.5rem,2.5vw,2.25rem)}
 .head p{margin:0;font-size:clamp(1.15rem,1.5vw,1.35rem);line-height:1.4;max-width:34em}
 .story,.facts{display:grid;gap:1.5rem}
+.pair{display:grid;gap:clamp(1.5rem,3vw,3rem);margin-top:clamp(3rem,5vw,4.5rem)}
 .story{margin-block:clamp(3rem,5vw,4.5rem)}
 .facts{margin-top:1.75rem}
 .links{display:flex;flex-wrap:wrap;gap:.25rem 1.75rem;font-weight:500;margin:0}
@@ -161,7 +162,7 @@ footer p{margin:0;font-size:clamp(1.6rem,3vw,2.75rem);line-height:1.15;letter-sp
   .pause{left:var(--edge)}
   .open{padding-top:5.5rem}
 }
-@media (min-width:48rem){.more ul{grid-template-columns:repeat(3,1fr)}}
+@media (min-width:48rem){.more ul{grid-template-columns:repeat(3,1fr)}.pair{grid-template-columns:1fr 1fr}}
 @media (min-width:60rem){
   .head,.facts{grid-template-columns:1fr minmax(0,29rem);gap:3rem;align-items:end}
   .facts{align-items:start}
